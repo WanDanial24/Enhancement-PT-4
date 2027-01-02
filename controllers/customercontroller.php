@@ -20,6 +20,7 @@ class CustomerController extends Controller {
 
     // READ all customers
     public function index() {
+        $this->requirePermission('customers', 'read');
         $records = $this->model->readAll();
 
         // Pull and clear the flash message, if any
@@ -34,6 +35,7 @@ class CustomerController extends Controller {
 
     // CREATE a new customer
     public function save() {
+        $this->requirePermission('customers', 'create');
         $data = $_POST;
         $this->model->create($data);
         $this->flash('Customer created successfully.', 'success');
@@ -42,6 +44,7 @@ class CustomerController extends Controller {
 
     // EDIT an existing customer
     public function edit($id) {
+        $this->requirePermission('customers', 'update');
         $acustomer = $this->model->readById($id);
 
         if (!$acustomer) {
@@ -56,6 +59,7 @@ class CustomerController extends Controller {
 
     // UPDATE an existing customer
     public function update() {
+        $this->requirePermission('customers', 'update');
         $data = $_POST;
         $this->model->update($data);
         $this->flash('Customer updated successfully.', 'success');
@@ -64,6 +68,7 @@ class CustomerController extends Controller {
 
     // DELETE a customer
     public function delete($id) {
+        $this->requirePermission('customers', 'delete');
         $acustomer = $this->model->readById($id);
 
         if (!$acustomer) {

@@ -19,6 +19,7 @@ class ProductController extends Controller {
     }
  
     public function index() {
+        $this->requirePermission('products', 'read');
         $records = $this->model->readAll();
 
         // Pull and clear the flash message, if any
@@ -32,6 +33,7 @@ class ProductController extends Controller {
     }
 
     public function save() {
+        $this->requirePermission('products', 'create');
         $data = $_POST;
         $this->model->create($data);
         $this->flash('Product created successfully.', 'success');
@@ -39,6 +41,7 @@ class ProductController extends Controller {
     }
 
     public function edit($id) {
+        $this->requirePermission('products', 'update');
         $aproduct = $this->model->readById($id);
     
         if (!$aproduct) {
@@ -52,6 +55,7 @@ class ProductController extends Controller {
     }
 
     public function update() {
+        $this->requirePermission('products', 'update');
         $data = $_POST;
         $this->model->update($data);
         $this->flash('Product updated successfully.', 'success');
@@ -59,6 +63,7 @@ class ProductController extends Controller {
     }
 
     public function delete($id) {
+        $this->requirePermission('products', 'delete');
         $aproduct = $this->model->readById($id);
         if (!$aproduct) {
             exit;

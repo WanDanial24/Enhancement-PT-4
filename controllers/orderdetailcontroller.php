@@ -24,7 +24,7 @@ class OrderDetailController extends Controller {
  
     
     public function index($orderNum = null) {
-
+        $this->requirePermission('orderdetails', 'read');
         // Pull and clear the flash message, if any
         $flash = $_SESSION['flash'] ?? null;
         unset($_SESSION['flash']);
@@ -51,6 +51,7 @@ class OrderDetailController extends Controller {
     }
  
     public function save() {
+        $this->requirePermission('orderdetails', 'create');
         if (session_status() === PHP_SESSION_NONE) session_start();
  
         $data = $_POST;
@@ -60,6 +61,7 @@ class OrderDetailController extends Controller {
     }
  
     public function edit($id) {
+        $this->requirePermission('orderdetails', 'update');
         $detail = $this->detailModel->readById($id);
         if (!$detail) {
             exit;
@@ -74,6 +76,7 @@ class OrderDetailController extends Controller {
     }
  
     public function update() {
+        $this->requirePermission('orderdetails', 'update');
         if (session_status() === PHP_SESSION_NONE) session_start();
  
         $data = $_POST;
@@ -83,6 +86,7 @@ class OrderDetailController extends Controller {
     }
  
     public function delete($id) {
+        $this->requirePermission('orderdetails', 'delete');
         if (session_status() === PHP_SESSION_NONE) session_start();
  
         $detail = $this->detailModel->readById($id);

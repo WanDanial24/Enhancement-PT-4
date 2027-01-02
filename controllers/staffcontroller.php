@@ -57,6 +57,7 @@ class StaffController extends Controller {
 
     // READ all staff records
     public function index() {
+        $this->requirePermission('staffs', 'read');
         $records = $this->model->readAll();
 
         $flash = $_SESSION['flash'] ?? null;
@@ -70,7 +71,7 @@ class StaffController extends Controller {
 
     // CREATE a new staff
     public function save() {
-
+        $this->requirePermission('staffs', 'create');
         $data = $_POST;
 
         if (!$this->validateStaff($data, true)) {
@@ -97,7 +98,7 @@ class StaffController extends Controller {
 
     // EDIT an existing staff
     public function edit($id) {
-
+        $this->requirePermission('staffs', 'update');
         $astaff = $this->model->readById($id);
 
         if (!$astaff) {
@@ -113,7 +114,7 @@ class StaffController extends Controller {
 
     // UPDATE an existing staff
     public function update() {
-
+        $this->requirePermission('staffs', 'update');
         $data = $_POST;
 
         if (empty($data['original_staff_num']) ||
@@ -142,7 +143,7 @@ class StaffController extends Controller {
 
     // DELETE a staff
     public function delete($id) {
-
+        $this->requirePermission('staffs', 'delete');
         $astaff = $this->model->readById($id);
 
         if (!$astaff) {

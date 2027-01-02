@@ -23,6 +23,7 @@ class OrderController extends Controller {
     }
  
     public function index() {
+        $this->requirePermission('orders', 'read');
         // Pull and clear the flash message, if any
         $flash = $_SESSION['flash'] ?? null;
         unset($_SESSION['flash']);
@@ -36,6 +37,7 @@ class OrderController extends Controller {
     }
  
     public function save() {
+        $this->requirePermission('orders', 'create');
         $data = $_POST;
         $orderNum = $this->orderModel->create($data);
         $this->flash('Order created successfully.', 'success');
@@ -43,6 +45,7 @@ class OrderController extends Controller {
     }
  
     public function edit($id) {
+        $this->requirePermission('orders', 'update');
         $order = $this->orderModel->readById($id);
  
         if (!$order) {
@@ -58,6 +61,7 @@ class OrderController extends Controller {
     }
  
     public function update() {
+        $this->requirePermission('orders', 'update');
         $data = $_POST;
         $this->orderModel->update($data);
         $this->flash('Order updated successfully.', 'success');
@@ -65,6 +69,7 @@ class OrderController extends Controller {
     }
  
     public function delete($id) {
+        $this->requirePermission('orders', 'delete');
         $order = $this->orderModel->readById($id);
  
         if (!$order) {
@@ -77,6 +82,7 @@ class OrderController extends Controller {
     }
 
     public function invoice($id) {
+        $this->requirePermission('invoice', 'read');
         $order = $this->orderModel->readById($id);
 
         if (!$order) {
