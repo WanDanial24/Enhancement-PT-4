@@ -2,7 +2,7 @@
 <div id="mySidebar" class="col-auto bg-dark text-white offcanvas-lg offcanvas-start">
     <div class="p-4">
 
-        <a href="/users/a223784/pt3/views/home.php"
+        <a href="/users/a223784/pt4/"
            class="navbar-brand text-white text-decoration-none">
             <div class="d-flex align-items-center gap-2">
                 <i class="bi bi-journal-bookmark-fill text-info fs-3"></i>
@@ -15,7 +15,7 @@
         <ul class="mynav nav nav-pills flex-column">
 
             <li class="nav-item mb-3 mt-2">
-                <a href="/users/a223784/pt3/views/home.php"
+                <a href="/users/a223784/pt4/"
                    class="nav-link text-white">
                     <i class="bi bi-house-fill me-2"></i>
                     Home
@@ -30,7 +30,7 @@
             </li>
 
             <li class="nav-item mb-3">
-                <a href="/users/a223784/pt3/productcontroller"
+                <a href="/users/a223784/pt4/productcontroller"
                    class="nav-link text-white">
                     <i class="bi bi-book-half me-2"></i>
                     Products
@@ -38,7 +38,7 @@
             </li>
 
             <li class="nav-item mb-3">
-                <a href="/users/a223784/pt3/customercontroller"
+                <a href="/users/a223784/pt4/customercontroller"
                    class="nav-link text-white">
                     <i class="bi bi-people-fill me-2"></i>
                     Customers
@@ -46,7 +46,7 @@
             </li>
 
             <li class="nav-item mb-3">
-                <a href="/users/a223784/pt3/staffcontroller"
+                <a href="/users/a223784/pt4/staffcontroller"
                    class="nav-link text-white">
                     <i class="bi bi-person-badge-fill me-2"></i>
                     Staffs
@@ -54,7 +54,7 @@
             </li>
 
             <li class="nav-item mb-3">
-                <a href="/users/a223784/pt3/ordercontroller"
+                <a href="/users/a223784/pt4/ordercontroller"
                    class="nav-link text-white">
                     <i class="bi bi-cart-fill me-2"></i>
                     Orders
@@ -65,35 +65,55 @@
 
         <hr>
 
-        <!-- User Profile -->
+        
+        <!-- Authenticated User Profile -->
         <div class="dropdown">
+
             <a href="#"
-               class="text-decoration-none text-white dropdown-toggle d-inline-block align-middle"
-               data-bs-toggle="dropdown">
+            class="text-decoration-none text-white dropdown-toggle d-inline-block align-middle"
+            data-bs-toggle="dropdown">
 
                 <div class="rounded-circle bg-secondary text-center d-inline-block align-middle"
-                     style="width: 50px; height: 50px; line-height: 50px;">
+                    style="width: 50px; height: 50px; line-height: 50px;">
+
                     <i class="bi bi-person-fill text-white fs-4"></i>
+
                 </div>
 
                 <div class="d-inline-block align-middle ms-2 text-start">
-                    <h6 class="mb-0 text-nowrap">Danny</h6>
+
+                    <h6 class="mb-0 text-nowrap">
+                        <?= htmlspecialchars($_SESSION['staff']['staff_name']) ?>
+                    </h6>
+
                     <small class="text-white-50 text-nowrap d-block">
-                        a223784@siswa.ukm.edu.my
+                        <?= htmlspecialchars($_SESSION['staff']['staff_email']) ?>
                     </small>
+
+                    <small class="text-info">
+                        <?= htmlspecialchars($_SESSION['staff']['staff_role']) ?>
+                    </small>
+
                 </div>
 
             </a>
 
             <ul class="dropdown-menu dropdown-menu-end">
+
                 <li>
                     <a class="dropdown-item"
-                       href="/users/a223784/pt3/home.php">
-                        Home
+                    href="<?= BASE_URL ?>authcontroller/logout">
+
+                        <i class="bi bi-box-arrow-right me-2"></i>
+                        Logout
+
                     </a>
                 </li>
+
             </ul>
+
         </div>
+
 
     </div>
 </div>
