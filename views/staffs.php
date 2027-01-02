@@ -91,6 +91,53 @@ ob_start();
                         Please enter the Email Address.
                     </div>
                 </div>
+                <!-- Password -->
+                <div class="col-md-3">
+                    <label for="staff_password" class="form-label">
+                        Password
+                        <?php if (!isset($astaff)): ?>
+                            <span class="text-danger">*</span>
+                        <?php endif; ?>
+                    </label>
+
+                    <input name="staff_password" id="staff_password"
+                        type="password"
+                        class="form-control"
+                        placeholder="<?= isset($astaff) ? 'Leave blank to keep current password' : 'Enter Password' ?>"
+                        <?= !isset($astaff) ? 'required' : '' ?>>
+
+                    <div class="invalid-feedback">
+                        Please enter a password.
+                    </div>
+                </div>
+
+                <!-- Staff Role -->
+                <div class="col-md-3">
+                    <label for="staff_role" class="form-label">
+                        Staff Role <span class="text-danger">*</span>
+                    </label>
+
+                    <select name="staff_role" id="staff_role"
+                        class="form-select" required>
+
+                        <option value="">Select Role</option>
+
+                        <option value="Admin"
+                            <?= (isset($astaff) && $astaff['fld_staff_role'] == 'Admin') ? 'selected' : '' ?>>
+                            Admin
+                        </option>
+
+                        <option value="Normal Staff"
+                            <?= (isset($astaff) && $astaff['fld_staff_role'] == 'Normal Staff') ? 'selected' : '' ?>>
+                            Normal Staff
+                        </option>
+
+                    </select>
+
+                    <div class="invalid-feedback">
+                        Please select a staff role.
+                    </div>
+                </div>
 
             </div>
 
@@ -143,6 +190,7 @@ ob_start();
                         <th>Name</th>
                         <th>Phone Number</th>
                         <th>Email Address</th>
+                        <th>Role</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -155,6 +203,13 @@ ob_start();
                                 <td><?= htmlspecialchars($staff['fld_staff_name'] ?? '') ?></td>
                                 <td><?= htmlspecialchars($staff['fld_staff_phone'] ?? '') ?></td>
                                 <td><?= htmlspecialchars($staff['fld_staff_email'] ?? '') ?></td>
+                                <td>
+                                    <?php if ($staff['fld_staff_role'] == 'Admin'): ?>
+                                        <span class="badge bg-primary">Admin</span>
+                                    <?php else: ?>
+                                        <span class="badge bg-secondary">Normal Staff</span>
+                                    <?php endif; ?>
+                                </td>
 
                                 <td>
                                     <!-- Edit -->
@@ -174,7 +229,7 @@ ob_start();
                         <?php endforeach; ?>
                     <?php else: ?>
                         <tr>
-                            <td colspan="5" class="text-center">
+                            <td colspan="6" class="text-center">
                                 No staff members found
                             </td>
                         </tr>
